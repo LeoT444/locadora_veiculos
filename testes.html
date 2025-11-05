@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Comparador de Fontes - LocalizaCar</title>
+  <!-- Importando todas as fontes -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Rubik:wght@400;600;700&family=Nunito+Sans:wght@400;600;700&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    /* ===== ESTILO GERAL ===== */
+    body {
+      font-family: 'Poppins', sans-serif; /* Fonte padrão inicial */
+      background: linear-gradient(135deg, #007bff, #00b4d8);
+      color: #222;
+      text-align: center;
+      padding: 40px;
+      transition: font-family 0.3s ease;
+    }
+
+    h1 {
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 2em;
+    }
+
+    h2 {
+      font-weight: 600;
+      margin-top: 0;
+      color: #333;
+    }
+
+    p {
+      font-weight: 400;
+      max-width: 700px;
+      margin: 10px auto 40px;
+      line-height: 1.6;
+    }
+
+    /* ===== SELETOR DE FONTES ===== */
+    .fonte-selector {
+      background-color: #fff;
+      border-radius: 10px;
+      padding: 15px 25px;
+      display: inline-block;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-right: 10px;
+    }
+
+    select {
+      font-size: 1em;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    select:hover {
+      border-color: #007bff;
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+    }
+
+    /* ===== INFO BOX ===== */
+    .info-box {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 30px;
+      max-width: 800px;
+      margin: 0 auto;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    .fonte-nome {
+      color: #007bff;
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.9em;
+      color: #f8f9fa;
+    }
+  </style>
+</head>
+<body>
+  <div class="fonte-selector">
+    <label for="fontSelect">Escolha uma fonte:</label>
+    <select id="fontSelect">
+      <option value="Poppins" selected>Poppins (moderna e equilibrada)</option>
+      <option value="Rubik">Rubik (tech e sólida)</option>
+      <option value="Nunito Sans">Nunito Sans (suave e amigável)</option>
+      <option value="Montserrat">Montserrat (forte e elegante)</option>
+    </select>
+  </div>
+
+  <div class="info-box">
+    <h1>LocalizaCar</h1>
+    <h2>Sistema de Localização e Aluguel de Veículos</h2>
+    <p>
+      A fonte <span class="fonte-nome">Poppins</span> é moderna, geométrica e confiável — ideal para interfaces de mobilidade e aplicativos de localização de carros.
+      <br><br>
+      Use o seletor acima para visualizar diferentes fontes e perceber como cada uma muda a sensação da página.
+    </p>
+  </div>
+
+  <footer>Feito para teste de tipografia — © LocalizaCar Design</footer>
+
+  <script>
+    // Script simples para trocar a fonte da página
+    const select = document.getElementById('fontSelect');
+    const fonteNome = document.querySelector('.fonte-nome');
+
+    const fontes = {
+      "Poppins": "moderna, geométrica e confiável",
+      "Rubik": "tech, sólida e precisa",
+      "Nunito Sans": "suave, amigável e acessível",
+      "Montserrat": "forte, elegante e sofisticada"
+    };
+
+    select.addEventListener('change', (e) => {
+      document.body.style.fontFamily = `'${e.target.value}', sans-serif`;
+      fonteNome.textContent = e.target.value;
+      fonteNome.nextSibling.textContent = ` é ${fontes[e.target.value]} — ideal para interfaces de localização e aluguel de veículos.`;
+    });
+  </script>
+</body>
+</html>

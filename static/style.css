@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
+
+/* ======== ESTILO GERAL ======== */
+body {
+    font-family: 'Montserrat', sans-serif; /* Fonte moderna e limpa → melhora a legibilidade */
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #b9dbff 0%, #b4f3ff 100%); /* Troquei o fundo sólido por um gradiente azul → dá mais profundidade e é menos cansativo aos olhos */
+    color: #333;
+    min-height: 100vh; /* Garante que o fundo ocupe toda a tela */
+    display: flex;
+    flex-direction: column; /* Mantém layout fluido e moderno */
+}
+
+/* ======== CABEÇALHO ======== */
+header {
+    background: #094083f2; /* Fundo levemente translúcido → cria contraste suave com o gradiente */
+    color: #fff;
+    padding: 30px 20px 10px; /* Aumentado para mais "respiro visual" */
+    text-align: center;
+    position: relative;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); /* Sombra sutil para destacar o cabeçalho do corpo */
+}
+
+header h1 {
+    margin: 10px 0 0;
+    font-size: 2em; /* Maior, mais legível e centralizado visualmente */
+    letter-spacing: 1px; /* Pequeno espaçamento entre letras → aparência mais profissional */
+}
+
+.back-link {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1em;
+    transition: color 0.3s; /* Transição suave no hover */
+}
+
+.back-link:hover {
+    color: #ffea00; /* Mudança para amarelo vibrante no hover → cria contraste agradável e visível */
+}
+
+/* ======== MENU SUPERIOR ======== */
+.menu-superior {
+    background-color: #0a2950f2; /* Escurecido → melhor contraste com o gradiente de fundo */
+    padding: 10px 0;
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.1); /* Linha interna sutil que separa o menu do header */
+}
+
+.menu-superior ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.menu-superior li {
+    display: inline-block;
+}
+
+.menu-superior a {
+    display: block;
+    color: #fff;
+    padding: 12px 22px; /* Mais espaçamento → melhora clicabilidade e legibilidade */
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s; /* Transições mais naturais */
+}
+
+.menu-superior a:hover {
+    background-color: #007bff; /* Azul no hover → mantém a identidade visual */
+    transform: translateY(-2px); /* Pequena elevação → sensação de interatividade */
+}
+
+/* ======== CONTEÚDO PRINCIPAL ======== */
+main {
+    padding: 30px 20px; /* Aumentado para deixar o conteúdo respirar mais */
+    max-width: 1000px; /* Ligeiramente maior → layout mais equilibrado em telas amplas */
+    margin: 30px auto;
+    flex: 1;
+}
+h1{
+    color: #ffffff; /* Um cinza-escuro suave (melhor leitura que preto puro) */
+    text-align: center;
+}
+
+h2, h3 {
+    color: #222; /* Um cinza-escuro suave (melhor leitura que preto puro) */
+    text-align: center;
+}
+
+/* ======== CARDS ======== */
+.categorias, .lista-veiculos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px; /* Maior espaçamento entre cards → menos poluição visual */
+    margin-top: 30px;
+}
+
+.categoria-card, .veiculo-card, .checkout-box {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px; /* Arredondamento maior → aparência mais moderna e amigável */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Sombra mais difusa → profundidade sem exagero */
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transições suaves de movimento e sombra */
+}
+
+.categoria-card:hover, .veiculo-card:hover {
+    transform: translateY(-6px); /* Animação leve para cima ao passar o mouse */
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15); /* Aumenta o destaque do card no hover */
+}
+
+/* ======== CATEGORIAS ======== */
+.categoria-card {
+    text-decoration: none;
+    color: #007bff;
+    font-size: 1.4em;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 120px;
+    background: linear-gradient(135deg, #ffffff 0%, #f1f5ff 100%); /* Fundo com leve gradiente → cria textura visual suave */
+}
+
+.categoria-card:hover {
+    background: linear-gradient(135deg, #e8f0ff 0%, #ffffff 100%); /* Inversão leve do gradiente ao hover → dá sensação de "movimento" */
+}
+
+/* ======== VEÍCULOS ======== */
+.veiculo-card h3 {
+    color: #007bff; /* Azul principal da identidade visual */
+    margin-bottom: 10px;
+}
+
+.veiculo-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+    text-align: left;
+}
+
+.veiculo-card li {
+    background-color: #f1f3f5; /* Cinza claro → ajuda a dividir visualmente as informações */
+    margin: 6px 0;
+    padding: 8px 10px;
+    border-radius: 6px;
+}
+
+/* ======== BOTÕES ======== */
+.btn-alugar, .btn-confirmar {
+    display: inline-block;
+    background: linear-gradient(135deg, #28a745, #20c997); /* Gradiente verde → sensação de ação positiva */
+    color: white;
+    padding: 10px 24px;
+    text-decoration: none;
+    border-radius: 8px; /* Arredondado consistente com os cards */
+    font-weight: 600;
+    font-size: 1em;
+    cursor: pointer;
+    margin-top: 15px;
+    border: none;
+    transition: transform 0.2s, opacity 0.3s; /* Movimento e fade sutil no hover */
+}
+
+.btn-confirmar {
+    background: linear-gradient(135deg, #007bff, #00a2ff); /* Azul → reforça a identidade visual da marca */
+}
+
+.btn-alugar:hover, .btn-confirmar:hover {
+    transform: translateY(-3px); /* Leve elevação no hover */
+    opacity: 0.9; /* Suaviza o brilho do botão → resposta tátil visual */
+}
+
+/* ======== CHECKOUT ======== */
+.checkout-box {
+    text-align: left;
+    max-width: 550px;
+    margin: 30px auto;
+    border-left: 5px solid #007bff; /* Barra azul → indica destaque sem precisar de título chamativo */
+    background: #fff;
+}
+
+/* ======== RESPONSIVIDADE ======== */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.5em; /* Reduzido para caber melhor em telas pequenas */
+    }
+
+    .categoria-card {
+        height: 90px;
+        font-size: 1.2em; /* Ajuste proporcional */
+    }
+
+    .btn-alugar, .btn-confirmar {
+        width: 100%; /* Botões ocupam toda a largura em telas menores → mais fácil de clicar */
+    }
+}

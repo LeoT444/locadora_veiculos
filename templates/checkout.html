@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* ==== ALERTA PERSONALIZADO ==== */
+        .alert-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .alert-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .alert-box {
+            background: #fff;
+            color: #333;
+            text-align: center;
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 123, 255, 0.4);
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+            max-width: 300px;
+            width: 80%;
+        }
+
+        .alert-overlay.active .alert-box {
+            transform: scale(1);
+        }
+
+        .alert-box h2 {
+            font-size: 1.6em;
+            margin-bottom: 10px;
+            color: #007bff;
+        }
+
+        .alert-box p {
+            margin-bottom: 20px;
+        }
+
+        .alert-box button {
+            background: #007bff;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.2s ease;
+        }
+
+        .alert-box button:hover {
+            background: #0056b3;
+        }
+
+        /* Animação de entrada */
+        @keyframes alertPop {
+            0% { transform: scale(0.5); opacity: 0; }
+            80% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+
+        .alert-overlay.active .alert-box {
+            animation: alertPop 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" onclick="window.history.back()" class="back-link">← Voltar</a>
+        <nav class="menu-superior">
+            <ul>
+                <li><a href="{{ url_for('index') }}">Aluguel de Carro</a></li>
+                <li><a href="#">Seminovos</a></li>
+                <li><a href="#">Carros por Assinatura</a></li>
+            </ul>
+        </nav>
+        <h1>Checkout do Veículo</h1>
+    </header>
+    <main>
+        <div class="checkout-box">
+            <h2>Você selecionou: {{ veiculo.nome }}</h2>
+            <img src="{{ url_for('static', filename='img/' + veiculo.foto) }}" alt="Foto do {{ veiculo.nome }}" class="checkout-foto">
+            <p><strong>Valor diário:</strong> R$ {{ "%.2f"|format(veiculo.valor) }}</p>
+            <h3>Opcionais:</h3>
+            <ul>
+                {% for opcional in veiculo.opcionais %}
+                    <li>{{ opcional }}</li>
+                {% endfor %}
+            </ul>
+            <p>Pronto para alugar?</p>
+            <button onclick="registrado()" class="btn-confirmar">Confirmar Aluguel</button>
+        </div>
+    </main>
+
+    <!-- Alerta customizado -->
+    <div class="alert-overlay" id="alertOverlay">
+        <div class="alert-box">
+            <h2>Carro Alugado!</h2>
+            <p>Seu aluguel foi confirmado com sucesso.</p>
+            <button onclick="fecharAlerta()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        function registrado() {
+            const overlay = document.getElementById('alertOverlay');
+            overlay.classList.add('active');
+        }
+
+        function fecharAlerta() {
+            const overlay = document.getElementById('alertOverlay');
+            overlay.classList.remove('active');
+            // Redireciona após fechar o alerta
+            setTimeout(() => { location.href = "/"; }, 300);
+        }
+    </script>
+</body>
+</html>
